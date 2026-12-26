@@ -31,7 +31,7 @@
 这里是 wenren.cc 的完整代码。文章和流水账写在 Notion 里，构建时读取并生成静态网页；3D 模型、贴纸和 skill 文件直接放在仓库里。
 
 <p align="center">
-  <img src="docs/images/home.png" alt="wenren.cc 首页" width="720">
+  <img src="docs/images/home.png" alt="wenren.cc 首页" width="800">
 </p>
 
 **想搭一个类似的网站，请用 [PageComet](https://github.com/shaun17/PageComet)**，它不含我的个人内容，配置说明也更完整。可以把仓库链接发给 Coding Agent，让它按[安装部署清单](https://github.com/shaun17/PageComet/blob/main/docs/agent-deploy.md)执行，只在 Notion、Cloudflare 授权和个人资料处需要你参与。
@@ -130,7 +130,7 @@ npm run dev:fixture
 ## 3D 形象
 
 <p align="center">
-  <img src="docs/images/avatar-page.jpg" alt="wenren.cc 的 3D 形象页面" width="720">
+  <img src="docs/images/avatar-page.webp" alt="wenren.cc 的 3D 形象页面" width="800">
 </p>
 
 页面用 Three.js 显示一个约 6 MB 的 GLB 模型。只在有操作时渲染，画面静止后就停止。
