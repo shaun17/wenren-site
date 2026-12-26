@@ -60,7 +60,7 @@ export const HOME_STICKER_DEFINITIONS = [
   },
   {
     id: "petly",
-    asset: "/stickers/petly-sticker-63598930f8a1.webp",
+    asset: "/stickers/petly-sticker-bd0edea89c0f.webp",
     label: "Petly 品牌贴纸",
     width: 512,
     height: 512,
