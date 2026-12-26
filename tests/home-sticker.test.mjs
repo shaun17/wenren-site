@@ -491,9 +491,13 @@ test("ships eight compact sticker assets with intentional silhouettes", async ()
       assert.ok(visibleRatio > 0.1, `${sticker.id} 不能小到难以辨认`);
       assert.ok(visibleRatio < 0.9, `${sticker.id} 不应退化成矩形底图`);
       if (sticker.id === "pagecomet") {
-        // C 形标志的中心必须镂空，防止只裁掉四角却仍保留整块卡片底板。
-        const center = Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2);
-        assert.ok(alphaMask[center] <= 8, "PageComet 贴纸中心应透明");
+        // 彗星沿对角线飞行，左上与右下必须留空，防止只裁掉四角却仍保留整块卡片底板。
+        for (const [xRatio, yRatio] of [[0.12, 0.12], [0.88, 0.88]]) {
+          const offset =
+            Math.floor(info.height * yRatio) * info.width +
+            Math.floor(info.width * xRatio);
+          assert.ok(alphaMask[offset] <= 8, "PageComet 贴纸对角外侧应透明");
+        }
       }
     }
   }
