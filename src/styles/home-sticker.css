@@ -130,7 +130,8 @@
 @media (max-width: 760px) {
   .home-sticker-anchor {
     top: calc(var(--home-gutter) + 1.1rem);
-    width: clamp(3.75rem, 17vw, 5rem);
+    /* 下限按 320px 窄屏容纳整条八张队列计算，避免最左侧贴纸越出屏幕。 */
+    width: clamp(3.25rem, 17vw, 5rem);
   }
 }
 

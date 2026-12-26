@@ -44,7 +44,7 @@ interface HomeStickerOptions {
 }
 
 /**
- * 七张贴纸沿右上方向左松散排开。相邻中心横向间隔 60%，高度各不相同，
+ * 八张贴纸沿右上方向左松散排开。相邻中心横向间隔 60%，高度各不相同，
  * 因而默认状态只会轻微遮住相邻贴纸；用户拖动后则不再做贴纸间避让。
  */
 export const HOME_STICKER_DEFINITIONS = [
@@ -54,17 +54,17 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "黑色 M 图形贴纸",
     width: 512,
     height: 341,
-    initialXPercent: -360,
+    initialXPercent: -420,
     initialYPercent: 0,
     initialLayer: 1,
   },
   {
     id: "petly",
-    asset: "/stickers/petly-sticker-63598930f8a1.webp",
+    asset: "/stickers/petly-sticker-bd0edea89c0f.webp",
     label: "Petly 品牌贴纸",
     width: 512,
     height: 512,
-    initialXPercent: -300,
+    initialXPercent: -360,
     initialYPercent: -6,
     initialLayer: 2,
   },
@@ -74,7 +74,7 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "猫头鹰读书贴纸",
     width: 512,
     height: 454,
-    initialXPercent: -240,
+    initialXPercent: -300,
     initialYPercent: 4,
     initialLayer: 3,
   },
@@ -84,7 +84,7 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "绿色环形标志贴纸",
     width: 512,
     height: 512,
-    initialXPercent: -180,
+    initialXPercent: -240,
     initialYPercent: 12,
     initialLayer: 4,
   },
@@ -94,7 +94,7 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "金发人物头像贴纸",
     width: 477,
     height: 512,
-    initialXPercent: -120,
+    initialXPercent: -180,
     initialYPercent: 8,
     initialLayer: 5,
   },
@@ -104,7 +104,7 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "PageComet 页面彗星标志贴纸",
     width: 512,
     height: 512,
-    initialXPercent: -60,
+    initialXPercent: -120,
     initialYPercent: -2,
     initialLayer: 6,
   },
@@ -114,9 +114,19 @@ export const HOME_STICKER_DEFINITIONS = [
     label: "麦当劳金色拱门贴纸",
     width: 512,
     height: 512,
-    initialXPercent: 0,
+    initialXPercent: -60,
     initialYPercent: 18,
     initialLayer: 7,
+  },
+  {
+    id: "neoshuttle",
+    asset: "/stickers/neoshuttle-sticker-21b39f16571d.webp",
+    label: "NeoShuttle 火箭贴纸",
+    width: 512,
+    height: 512,
+    initialXPercent: 0,
+    initialYPercent: 6,
+    initialLayer: 8,
   },
 ] as const satisfies readonly HomeStickerDefinition[];
 
