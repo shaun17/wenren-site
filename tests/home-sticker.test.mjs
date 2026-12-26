@@ -155,8 +155,8 @@ test("parses CSP-safe default sticker positions", () => {
   });
 });
 
-/** 七张贴纸按视觉顺序共享连续槽位与层级，新增素材不会把队列额外撑宽。 */
-test("keeps the seven-sticker queue ordered and compact", () => {
+/** 八张贴纸按视觉顺序共享连续槽位与层级，相邻间隔固定为 60%。 */
+test("keeps the eight-sticker queue ordered and compact", () => {
   assert.deepEqual(
     HOME_STICKER_DEFINITIONS.map((sticker) => ({
       id: sticker.id,
@@ -165,15 +165,44 @@ test("keeps the seven-sticker queue ordered and compact", () => {
       layer: sticker.initialLayer,
     })),
     [
-      { id: "memo-logo", x: -360, y: 0, layer: 1 },
-      { id: "petly", x: -300, y: -6, layer: 2 },
-      { id: "owl-reader", x: -240, y: 4, layer: 3 },
-      { id: "green-orbit", x: -180, y: 12, layer: 4 },
-      { id: "blonde-avatar", x: -120, y: 8, layer: 5 },
-      { id: "pagecomet", x: -60, y: -2, layer: 6 },
-      { id: "mcdonald", x: 0, y: 18, layer: 7 },
+      { id: "memo-logo", x: -420, y: 0, layer: 1 },
+      { id: "petly", x: -360, y: -6, layer: 2 },
+      { id: "owl-reader", x: -300, y: 4, layer: 3 },
+      { id: "green-orbit", x: -240, y: 12, layer: 4 },
+      { id: "blonde-avatar", x: -180, y: 8, layer: 5 },
+      { id: "pagecomet", x: -120, y: -2, layer: 6 },
+      { id: "mcdonald", x: -60, y: 18, layer: 7 },
+      { id: "neoshuttle", x: 0, y: 6, layer: 8 },
     ],
   );
+});
+
+/** 队列总宽随贴纸数量增长；320px 窄屏上最左侧贴纸仍须完整留在屏幕内。 */
+test("fits the whole sticker queue on the narrowest phone viewport", async () => {
+  const styles = await readFile(
+    new URL("../src/styles/home-sticker.css", import.meta.url),
+    "utf8",
+  );
+  const mobileWidth = styles.match(
+    /@media \(max-width: 760px\)[\s\S]*?width:\s*clamp\(([\d.]+)rem, ([\d.]+)vw, ([\d.]+)rem\)/,
+  );
+  assert.ok(mobileWidth, "手机断点应声明贴纸宽度");
+  const [minimumRem, viewportRatio, maximumRem] = mobileWidth
+    .slice(1)
+    .map(Number);
+  const viewportWidth = 320;
+  // 手机断点下 --home-gutter 为 5vw，队列以右侧边距为起点向左展开。
+  const gutter = viewportWidth * 0.05;
+  const stickerWidth = Math.min(
+    maximumRem * 16,
+    Math.max(minimumRem * 16, (viewportWidth * viewportRatio) / 100),
+  );
+  const leftmostPercent = Math.min(
+    ...HOME_STICKER_DEFINITIONS.map((sticker) => sticker.initialXPercent),
+  );
+  const leftEdge =
+    viewportWidth - gutter - stickerWidth * (1 - leftmostPercent / 100);
+  assert.ok(leftEdge >= gutter, `最左侧贴纸左边缘为 ${leftEdge}px`);
 });
 
 /** 计算单位贴纸在另一张贴纸下方时的轴对齐覆盖率。 */
@@ -283,7 +312,7 @@ test("keeps rotated default sticker coverage below one half", () => {
   const representativeAngles = [-10, 0, 10];
   let maximumCoverage = 0;
 
-  /** 穷举七张贴纸的代表角度组合，覆盖范围端点与不旋转状态。 */
+  /** 穷举八张贴纸的代表角度组合，覆盖范围端点与不旋转状态。 */
   const verifyRotationCombination = (rotations) => {
     if (rotations.length < HOME_STICKER_DEFINITIONS.length) {
       for (const angle of representativeAngles) {
@@ -314,22 +343,22 @@ test("keeps rotated default sticker coverage below one half", () => {
   assert.ok(maximumCoverage <= 0.5, `最大联合覆盖率为 ${maximumCoverage}`);
 });
 
-/** 两张品牌方卡保留圆角底板，PageComet 与其余贴纸使用图形自身的自由轮廓。 */
-const CARD_STICKER_IDS = new Set(["petly", "green-orbit"]);
-/** 锁定两张方卡共享的透明蒙版，防止圆角附近的白边被局部误删。 */
+/** 三张品牌方卡保留圆角底板，PageComet 与其余贴纸使用图形自身的自由轮廓。 */
+const CARD_STICKER_IDS = new Set(["petly", "green-orbit", "neoshuttle"]);
+/** 锁定三张方卡共享的透明蒙版，防止圆角附近的白边被局部误删。 */
 const CARD_STICKER_ALPHA_HASH =
   "45fc932845c77b5b3c9cc85430a406a95e706dd7b3c4f81411148e0ab5c224b2";
 
-/** 七张公开贴纸必须符合各自轮廓契约与内容哈希，并共同控制在轻量首屏预算内。 */
-test("ships seven compact sticker assets with intentional silhouettes", async () => {
-  assert.equal(HOME_STICKER_DEFINITIONS.length, 7);
+/** 八张公开贴纸必须符合各自轮廓契约与内容哈希，并共同控制在轻量首屏预算内。 */
+test("ships eight compact sticker assets with intentional silhouettes", async () => {
+  assert.equal(HOME_STICKER_DEFINITIONS.length, 8);
   assert.equal(
     new Set(HOME_STICKER_DEFINITIONS.map((sticker) => sticker.id)).size,
-    7,
+    8,
   );
   assert.equal(
     new Set(HOME_STICKER_DEFINITIONS.map((sticker) => sticker.asset)).size,
-    7,
+    8,
   );
   const shippedStickerFiles = (await readdir(
     new URL("../public/stickers/", import.meta.url),
@@ -468,7 +497,7 @@ test("ships seven compact sticker assets with intentional silhouettes", async ()
       }
     }
   }
-  assert.ok(totalBytes < 160 * 1024, "七张贴纸首屏总量应小于 160 KiB");
+  assert.ok(totalBytes < 160 * 1024, "八张贴纸首屏总量应小于 160 KiB");
 });
 
 /** 组件拆分位移、旋转与压感三层，并明确拖拽和点击互斥语义。 */
@@ -590,7 +619,7 @@ test("wires drag-only movement and click-only rotation", async () => {
 });
 
 /** 最终静态产物只在首页加载贴纸，内页不会承担无关装饰与交互脚本。 */
-test("renders all seven stickers only in the built homepage", async () => {
+test("renders all eight stickers only in the built homepage", async () => {
   const [homepage, headers, builtFiles] = await Promise.all([
     readFile(new URL("../dist/index.html", import.meta.url), "utf8"),
     readFile(new URL("../dist/_headers", import.meta.url), "utf8"),
@@ -600,7 +629,7 @@ test("renders all seven stickers only in the built homepage", async () => {
   const renderedStickers = homepage.match(
     /<button\b(?=[^>]*\bdata-home-sticker(?:\s|>))[^>]*>/g,
   );
-  assert.equal(renderedStickers?.length, 7);
+  assert.equal(renderedStickers?.length, 8);
   assert.match(homepage, /data-home-sticker-deck/);
   for (const sticker of HOME_STICKER_DEFINITIONS) {
     const renderedSticker = renderedStickers?.find((tag) =>
